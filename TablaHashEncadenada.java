@@ -48,6 +48,15 @@ public class TablaHashEncadenada {
         // Si actual.clave.equals(clave), retornar actual.valor. Si termina el ciclo,
         // retornar null.
         // Referencia: Diapositiva 16 (Metodo buscar en la cadena).
+        int indice = calcularIndice(clave);
+        NodoHash actual = tabla[indice];
+        while (actual != null) {
+            if (actual.clave.equals(clave)) {
+                return actual.valor;
+            }
+            actual = actual.siguiente;
+        }
+
         return null;
     }
 
@@ -59,6 +68,7 @@ public class TablaHashEncadenada {
         // si no -> anterior.siguiente = actual.siguiente. Decrementar cantidadElementos
         // y retornar true.
         // Referencia: Diapositiva 17 (Metodo eliminar reconectando nodos).
+
         return false;
     }
 

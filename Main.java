@@ -10,10 +10,16 @@ public class Main {
         System.out.println("Buscar A1: " + directorio.buscar("A1"));
         System.out.println("Buscar B0: " + directorio.buscar("B0"));
 
-        // TODO 5: Insertar "D0" (colisiona con "C1") y "E2" (colisiona con "A1" y
-        // "B0"),
-        // actualizar el valor de "A1", eliminar "B0" y mostrar la tabla final con su
-        // factor de carga.
+        directorio.insertar("D0", "Diego Mora");
+        directorio.insertar("E2", "Elena Ruiz");
+        directorio.insertar("A1", "Ana Maria Torres");
+        boolean eliminado = directorio.eliminar("B0");
+
+        System.out.println("\nEliminar B0: " + eliminado);
+        System.out.println("Buscar A1 actualizado: " + directorio.buscar("A1"));
+        System.out.println("Buscar B0 tras eliminar: " + directorio.buscar("B0"));
+        System.out.println("\n--- Tabla final ---");
+        directorio.mostrarTabla();
 
     }
 }
