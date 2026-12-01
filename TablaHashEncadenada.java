@@ -21,16 +21,32 @@ public class TablaHashEncadenada {
 
     public void insertar(String clave, String valor) {
         // TODO 1: Calcular indice = calcularIndice(clave).
-        // Recorrer la lista en tabla[indice]: si clave ya existe, actualizar su valor y retornar.
-        // Si no existe, crear new NodoHash(clave, valor), enlazar nuevo.siguiente = tabla[indice],
+        // Recorrer la lista en tabla[indice]: si clave ya existe, actualizar su valor y
+        // retornar.
+        // Si no existe, crear new NodoHash(clave, valor), enlazar nuevo.siguiente =
+        // tabla[indice],
         // actualizar tabla[indice] = nuevo e incrementar cantidadElementos.
         // Referencia: Diapositiva 15 (Metodo insertar con Encadenamiento Separado).
+        int indice = calcularIndice(clave);
+        NodoHash actual = tabla[indice];
+        while (actual != null) {
+            if (actual.clave.equals(clave)) {
+                actual.valor = valor;
+                return;
+            }
+            actual = actual.siguiente;
+        }
+        NodoHash nuevo = new NodoHash(clave, valor);
+        nuevo.siguiente = tabla[indice];
+        tabla[indice] = nuevo;
+        cantidadElementos++;
     }
 
     public String buscar(String clave) {
         // TODO 2: Calcular indice = calcularIndice(clave).
         // Recorrer NodoHash actual = tabla[indice] con while (actual != null).
-        // Si actual.clave.equals(clave), retornar actual.valor. Si termina el ciclo, retornar null.
+        // Si actual.clave.equals(clave), retornar actual.valor. Si termina el ciclo,
+        // retornar null.
         // Referencia: Diapositiva 16 (Metodo buscar en la cadena).
         return null;
     }
@@ -38,8 +54,10 @@ public class TablaHashEncadenada {
     public boolean eliminar(String clave) {
         // TODO 3: Calcular indice = calcularIndice(clave).
         // Recorrer con actual = tabla[indice] y anterior = null.
-        // Al hallar actual.clave.equals(clave): si anterior == null -> tabla[indice] = actual.siguiente,
-        // si no -> anterior.siguiente = actual.siguiente. Decrementar cantidadElementos y retornar true.
+        // Al hallar actual.clave.equals(clave): si anterior == null -> tabla[indice] =
+        // actual.siguiente,
+        // si no -> anterior.siguiente = actual.siguiente. Decrementar cantidadElementos
+        // y retornar true.
         // Referencia: Diapositiva 17 (Metodo eliminar reconectando nodos).
         return false;
     }
@@ -67,6 +85,7 @@ public class TablaHashEncadenada {
             }
             System.out.println(sb.toString());
         }
-        System.out.println("Elementos: " + cantidadElementos + " | Factor de carga lambda: " + String.format(Locale.US, "%.2f", calcularFactorCarga()));
+        System.out.println("Elementos: " + cantidadElementos + " | Factor de carga lambda: "
+                + String.format(Locale.US, "%.2f", calcularFactorCarga()));
     }
 }
