@@ -68,7 +68,22 @@ public class TablaHashEncadenada {
         // si no -> anterior.siguiente = actual.siguiente. Decrementar cantidadElementos
         // y retornar true.
         // Referencia: Diapositiva 17 (Metodo eliminar reconectando nodos).
-
+        int indice = calcularIndice(clave);
+        NodoHash actual = tabla[indice];
+        NodoHash anterior = null;
+        while (actual != null) {
+            if (actual.clave.equals(clave)) {
+                if (anterior == null) {
+                    tabla[indice] = actual.siguiente;
+                } else {
+                    anterior.siguiente = actual.siguiente;
+                }
+                cantidadElementos--;
+                return true;
+            }
+            anterior = actual;
+            actual = actual.siguiente;
+        }
         return false;
     }
 
