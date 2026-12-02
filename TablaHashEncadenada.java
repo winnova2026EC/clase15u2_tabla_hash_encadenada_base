@@ -90,7 +90,8 @@ public class TablaHashEncadenada {
     public double calcularFactorCarga() {
         // TODO 4: Retornar (double) cantidadElementos / capacidad.
         // Referencia: Diapositiva 18 (Factor de carga lambda).
-        return 0.0;
+        // return 0.0;
+        return (double) cantidadElementos / capacidad;
     }
 
     public void mostrarTabla() {
